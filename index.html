@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Goldenflitch × Rimble — Social Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --bg-2: #111114;
+    --ink: #fafafa;
+    --ink-dim: rgba(250, 250, 250, 0.62);
+    --ink-faint: rgba(250, 250, 250, 0.38);
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --glass: rgba(255, 255, 255, 0.035);
+    --glass-2: rgba(255, 255, 255, 0.06);
+    --serif: 'Instrument Serif', 'Times New Roman', serif;
+    --sans: 'Geist', system-ui, sans-serif;
+    --mono: 'Geist Mono', 'SF Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+
+  /* Ambient grain + soft monochrome glow */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 15% 0%, rgba(255,255,255,0.06), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 100%, rgba(255,255,255,0.04), transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.06 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    opacity: 0.4;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    z-index: 0;
+  }
+
+  .page {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 56px 56px;
+  }
+
+  /* ───── HEADER ───── */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 38px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .logo {
+    height: 18px;
+    width: auto;
+    fill: var(--ink);
+    filter: drop-shadow(0 0 12px rgba(255,255,255,0.15));
+  }
+  .brand-divider {
+    width: 1px;
+    height: 14px;
+    background: var(--line-strong);
+  }
+  .brand-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    text-align: right;
+  }
+  .meta strong { color: var(--ink-dim); font-weight: 500; }
+
+  /* ───── HERO ───── */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 48px;
+    align-items: end;
+    margin-bottom: 42px;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--ink-dim);
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: var(--ink-dim);
+    line-height: 1.55;
+  }
+
+  /* ───── GLASS CARDS ───── */
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    position: relative;
+  }
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.04), transparent 50%);
+    pointer-events: none;
+  }
+
+  /* ───── SECTION ───── */
+  .section {
+    margin-bottom: 28px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .section-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+  }
+  .section-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ───── TWO-UP GRID ───── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* ───── KEY ELEMENT CARD ───── */
+  .key-card {
+    padding: 22px 24px;
+  }
+  .key-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 10px;
+  }
+  .key-value {
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .key-value em { color: var(--ink-dim); font-style: italic; }
+
+  /* ───── DELIVERABLES TABLE ───── */
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .table th, .table td {
+    text-align: left;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .table th {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    font-weight: 500;
+    background: rgba(255,255,255,0.02);
+  }
+  .table td.q {
+    font-family: var(--mono);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .table td.desc { color: var(--ink-dim); }
+  .table tr:last-child td { border-bottom: none; }
+  .table-wrap { overflow: hidden; border-radius: 14px; }
+
+  /* ───── GANTT ───── */
+  .gantt {
+    padding: 22px 26px;
+  }
+  .gantt-grid {
+    display: grid;
+    grid-template-columns: 180px repeat(8, 1fr);
+    gap: 6px 4px;
+    align-items: center;
+  }
+  .gantt-header {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 8px;
+  }
+  .gantt-task {
+    font-size: 12px;
+    color: var(--ink-dim);
+    padding-right: 12px;
+  }
+  .gantt-cell {
+    height: 18px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.025);
+  }
+  .gantt-cell.active {
+    background: linear-gradient(90deg, rgba(255,255,255,0.85), rgba(255,255,255,0.55));
+    box-shadow: 0 0 10px rgba(255,255,255,0.15);
+  }
+  .gantt-cell.soft {
+    background: rgba(255,255,255,0.28);
+  }
+  .gantt-cell.faint {
+    background: rgba(255,255,255,0.14);
+  }
+  .gantt-milestone {
+    width: 12px; height: 12px;
+    transform: rotate(45deg);
+    background: var(--ink);
+    margin: 0 auto;
+    box-shadow: 0 0 8px rgba(255,255,255,0.4);
+  }
+  .gantt-row {
+    display: contents;
+  }
+
+  /* ───── COMMERCIALS ───── */
+  .commercials-bifurcated {
+    display: grid;
+    grid-template-columns: 1fr 1fr 0.8fr;
+    gap: 14px;
+  }
+  .package {
+    padding: 22px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .package-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    padding: 4px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    align-self: flex-start;
+    background: rgba(255,255,255,0.04);
+  }
+  .package-tag.alt {
+    color: var(--ink-dim);
+  }
+  .package-title {
+    font-family: var(--serif);
+    font-size: 24px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-top: 2px;
+  }
+  .package-sub {
+    font-size: 12px;
+    color: var(--ink-faint);
+    font-family: var(--mono);
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+  }
+  .package-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--ink-dim);
+    padding: 8px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .package-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    line-height: 1.45;
+  }
+  .package-list strong { color: var(--ink); font-weight: 500; }
+  .li-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--ink-dim);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+  .package-pricing {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .price-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-dim);
+    letter-spacing: 0.04em;
+  }
+  .price-val {
+    font-family: var(--serif);
+    font-size: 26px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .price-val span {
+    font-size: 12px;
+    color: var(--ink-faint);
+    font-style: italic;
+  }
+  .price-row.sub .price-val {
+    font-size: 18px;
+    color: var(--ink-dim);
+  }
+  .price-row.sub .price-label { color: var(--ink-faint); }
+  .price-note {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .package-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-top: 14px;
+    margin-top: auto;
+    border-top: 1px solid var(--line-strong);
+  }
+  .package-total-val {
+    font-family: var(--serif);
+    font-size: 32px;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .package-total-val span {
+    font-size: 13px;
+    color: var(--ink-dim);
+    font-style: italic;
+  }
+  .package-total .price-label {
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+  }
+
+  .bundle {
+    padding: 22px 22px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(160deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+    border: 1px solid var(--line-strong);
+  }
+  .bundle-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .bundle-amount {
+    font-family: var(--serif);
+    font-size: 52px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    margin-top: 12px;
+  }
+  .bundle-amount span {
+    font-size: 18px;
+    color: var(--ink-dim);
+    font-style: italic;
+  }
+  .bundle-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-dim);
+    letter-spacing: 0.06em;
+    margin-top: 6px;
+  }
+  .bundle-divider {
+    height: 1px;
+    background: var(--line);
+    margin: 16px 0;
+  }
+  .bundle-note {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+  }
+
+  /* ───── BULLETS ───── */
+  .bullets {
+    padding: 22px 26px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 24px;
+  }
+  .bullet {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .bullet-mark {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--ink-faint);
+    padding-top: 3px;
+    min-width: 18px;
+  }
+  .bullet-body { font-size: 12.5px; color: var(--ink-dim); line-height: 1.5; }
+  .bullet-body strong { color: var(--ink); font-weight: 500; }
+
+  /* ───── FOOTER ───── */
+  .footer {
+    margin-top: 36px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-faint);
+  }
+  .footer a { color: var(--ink-dim); text-decoration: none; }
+  .footer a:hover { color: var(--ink); }
+  .footer-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .footer-logo {
+    height: 14px;
+    filter: none;
+    opacity: 0.85;
+  }
+  .footer-divider {
+    width: 1px;
+    height: 12px;
+    background: var(--line-strong);
+  }
+  .stamp {
+    border: 1px solid var(--line-strong);
+    padding: 6px 12px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    color: var(--ink-dim);
+  }
+
+  /* TG chips */
+  .chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .chip {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    color: var(--ink-dim);
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+  }
+
+  @media print {
+    body::before, body::after { display: none; }
+    .page { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- ───── TOP BAR ───── -->
+    <div class="top-bar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 116 22" xmlns="http://www.w3.org/2000/svg" aria-label="Goldenflitch">
+          <path d="M 9.379 5.151 L 11.686 5.151 L 11.686 15.645 C 11.686 17.336 11.109 18.746 9.956 19.873 C 8.828 21.026 7.444 21.603 5.804 21.603 C 3.729 21.603 1.948 20.796 0.461 19.181 L 0.308 18.951 L 1.96 17.298 L 2.153 17.567 C 2.563 18.156 3.126 18.592 3.844 18.874 C 4.561 19.156 5.215 19.297 5.804 19.297 C 6.829 19.297 7.675 18.951 8.341 18.259 C 9.033 17.567 9.379 16.696 9.379 15.645 L 9.379 15.107 C 8.38 15.876 7.214 16.26 5.881 16.26 C 4.241 16.26 2.845 15.709 1.691 14.607 C 0.564 13.505 0 12.16 0 10.571 C 0 8.982 0.564 7.637 1.691 6.535 C 2.845 5.433 4.241 4.882 5.881 4.882 C 7.214 4.882 8.38 5.266 9.379 6.035 Z M 5.881 7.188 C 4.882 7.188 4.036 7.521 3.344 8.188 C 2.652 8.854 2.306 9.648 2.306 10.571 C 2.306 11.493 2.652 12.288 3.344 12.954 C 4.036 13.62 4.882 13.954 5.881 13.954 C 6.753 13.954 7.508 13.697 8.149 13.185 C 8.79 12.647 9.2 12.006 9.379 11.263 L 9.379 9.879 C 9.2 9.11 8.79 8.469 8.149 7.957 C 7.508 7.444 6.753 7.188 5.881 7.188 Z"/>
+          <path d="M 21.206 8.188 C 20.566 7.521 19.746 7.188 18.746 7.188 C 17.747 7.188 16.914 7.521 16.248 8.188 C 15.607 8.854 15.287 9.648 15.287 10.571 C 15.287 11.493 15.607 12.288 16.248 12.954 C 16.914 13.62 17.747 13.954 18.746 13.954 C 19.746 13.954 20.566 13.62 21.206 12.954 C 21.873 12.288 22.206 11.493 22.206 10.571 C 22.206 9.648 21.873 8.854 21.206 8.188 Z M 22.821 14.607 C 21.719 15.709 20.361 16.26 18.746 16.26 C 17.132 16.26 15.761 15.709 14.633 14.607 C 13.531 13.505 12.98 12.16 12.98 10.571 C 12.98 8.982 13.531 7.637 14.633 6.535 C 15.761 5.433 17.132 4.882 18.746 4.882 C 20.361 4.882 21.719 5.433 22.821 6.535 C 23.948 7.637 24.512 8.982 24.512 10.571 C 24.512 12.16 23.948 13.505 22.821 14.607 Z"/>
+          <path d="M 25.807 15.952 L 25.807 0.192 L 28.113 0.192 L 28.113 15.952 Z"/>
+          <path d="M 38.595 11.762 L 38.595 9.379 C 38.313 8.713 37.877 8.188 37.288 7.803 C 36.698 7.393 36.019 7.188 35.25 7.188 C 34.251 7.188 33.405 7.521 32.713 8.188 C 32.021 8.854 31.676 9.648 31.676 10.571 C 31.676 11.493 32.021 12.288 32.713 12.954 C 33.405 13.62 34.251 13.954 35.25 13.954 C 36.019 13.954 36.698 13.749 37.288 13.339 C 37.903 12.928 38.338 12.403 38.595 11.762 Z M 38.595 0.192 L 40.901 0.192 L 40.901 15.952 L 38.595 15.952 L 38.595 15.222 C 37.57 15.914 36.455 16.26 35.25 16.26 C 33.61 16.26 32.214 15.709 31.061 14.607 C 29.933 13.505 29.369 12.16 29.369 10.571 C 29.369 8.982 29.933 7.637 31.061 6.535 C 32.214 5.433 33.61 4.882 35.25 4.882 C 36.455 4.882 37.57 5.228 38.595 5.92 Z"/>
+          <path d="M 53.112 13.954 L 52.959 14.146 C 51.703 15.555 50.14 16.26 48.269 16.26 C 46.603 16.26 45.168 15.722 43.964 14.645 C 42.785 13.569 42.196 12.211 42.196 10.571 C 42.196 8.982 42.721 7.637 43.772 6.535 C 44.848 5.433 46.206 4.882 47.846 4.882 C 49.486 4.882 50.806 5.407 51.805 6.458 C 52.831 7.483 53.343 8.867 53.343 10.609 L 53.343 11.493 L 44.579 11.493 C 44.784 12.262 45.22 12.864 45.886 13.3 C 46.578 13.736 47.372 13.954 48.269 13.954 C 49.576 13.954 50.575 13.492 51.267 12.57 L 51.46 12.301 Z M 44.733 9.187 L 50.806 9.187 C 50.678 8.649 50.332 8.188 49.768 7.803 C 49.23 7.393 48.589 7.188 47.846 7.188 C 46.36 7.188 45.322 7.854 44.733 9.187 Z"/>
+          <path d="M 54.638 15.952 L 54.638 5.151 L 56.944 5.151 L 56.944 6.266 C 57.943 5.471 59.058 5.074 60.288 5.074 C 61.903 5.074 63.197 5.612 64.171 6.688 C 65.144 7.765 65.631 9.097 65.631 10.686 L 65.631 15.952 L 63.325 15.952 L 63.325 10.763 C 63.325 9.789 63.056 8.982 62.518 8.341 C 62.005 7.701 61.262 7.38 60.288 7.38 C 59.391 7.38 58.635 7.662 58.02 8.226 C 57.431 8.764 57.072 9.456 56.944 10.302 L 56.944 15.952 Z"/>
+          <path d="M 70.962 7.457 L 70.962 15.952 L 68.656 15.952 L 68.656 7.457 L 66.888 7.457 L 66.888 5.151 L 68.656 5.151 L 68.656 3.959 C 68.656 2.883 69.04 1.96 69.809 1.192 C 70.578 0.397 71.513 0 72.615 0 C 73.717 0 74.678 0.41 75.498 1.23 L 75.729 1.461 L 74.037 3.037 L 73.807 2.845 C 73.448 2.486 73.051 2.306 72.615 2.306 C 72.128 2.306 71.731 2.473 71.423 2.806 C 71.116 3.114 70.962 3.498 70.962 3.959 L 70.962 5.151 L 74.191 5.151 L 74.191 7.457 Z"/>
+          <path d="M 76.331 15.952 L 76.331 0.192 L 78.638 0.192 L 78.638 15.952 Z"/>
+          <path d="M 83.046 4.113 C 82.713 4.446 82.328 4.613 81.893 4.613 C 81.457 4.613 81.073 4.446 80.74 4.113 C 80.432 3.78 80.278 3.395 80.278 2.96 C 80.278 2.524 80.432 2.153 80.74 1.845 C 81.073 1.512 81.457 1.345 81.893 1.345 C 82.328 1.345 82.713 1.512 83.046 1.845 C 83.379 2.153 83.546 2.524 83.546 2.96 C 83.546 3.395 83.379 3.78 83.046 4.113 Z M 80.74 15.952 L 80.74 5.92 L 83.046 5.92 L 83.046 15.952 Z"/>
+          <path d="M 90.683 13.646 L 92.336 13.646 L 92.336 15.952 L 90.683 15.952 C 89.581 15.952 88.646 15.594 87.877 14.876 C 87.108 14.158 86.724 13.287 86.724 12.262 L 86.724 7.457 L 84.802 7.457 L 84.802 5.151 L 86.724 5.151 L 86.724 2.076 L 89.03 2.076 L 89.03 5.151 L 92.413 5.151 L 92.413 7.457 L 89.03 7.457 L 89.03 12.147 C 89.03 12.582 89.184 12.941 89.492 13.223 C 89.799 13.505 90.196 13.646 90.683 13.646 Z"/>
+          <path d="M 103.586 14.261 L 103.356 14.492 C 102.228 15.671 100.832 16.26 99.166 16.26 C 97.526 16.26 96.129 15.709 94.976 14.607 C 93.848 13.505 93.285 12.16 93.285 10.571 C 93.285 8.982 93.848 7.637 94.976 6.535 C 96.129 5.433 97.526 4.882 99.166 4.882 C 100.832 4.882 102.228 5.471 103.356 6.65 L 103.586 6.881 L 101.934 8.495 L 101.741 8.303 C 101.049 7.56 100.191 7.188 99.166 7.188 C 98.166 7.188 97.321 7.521 96.629 8.188 C 95.937 8.854 95.591 9.648 95.591 10.571 C 95.591 11.493 95.937 12.288 96.629 12.954 C 97.321 13.62 98.166 13.954 99.166 13.954 C 100.191 13.954 101.049 13.582 101.741 12.839 L 101.934 12.647 Z"/>
+          <path d="M 104.727 15.952 L 104.727 0.192 L 107.034 0.192 L 107.034 6.227 C 108.033 5.433 109.148 5.036 110.378 5.036 C 111.992 5.036 113.286 5.574 114.26 6.65 C 115.234 7.726 115.721 9.059 115.721 10.648 L 115.721 15.952 L 113.415 15.952 L 113.415 10.725 C 113.415 9.751 113.146 8.944 112.607 8.303 C 112.095 7.662 111.352 7.342 110.378 7.342 C 109.481 7.342 108.725 7.624 108.11 8.188 C 107.521 8.726 107.162 9.418 107.034 10.263 L 107.034 15.952 Z"/>
+        </svg>
+        <span class="brand-divider"></span>
+        <span class="brand-tag">Studios</span>
+      </div>
+      <div class="meta">
+        <strong>Proposal · v1.0</strong> &nbsp;·&nbsp; May 2026 &nbsp;·&nbsp; Confidential
+      </div>
+    </div>
+
+    <!-- ───── HERO ───── -->
+    <div class="hero">
+      <div>
+        <div class="eyebrow">Social Strategy · For Rimble.app</div>
+        <h1>Cinematic <em>scroll-stoppers</em><br/>for a 3D-first product.</h1>
+      </div>
+      <div class="hero-sub">
+        A focused, AI-led short-form engine built around UGC creators, founder-coded narratives, and product-in-motion edits — engineered for the audiences that ship with Rimble.
+      </div>
+    </div>
+
+    <!-- ───── ROW 1: KEY ELEMENT + TG ───── -->
+    <div class="section">
+      <div class="grid-2">
+        <div class="glass key-card">
+          <div class="key-label">Key Element</div>
+          <div class="key-value">AI-generated <em>UGC-category</em> short-form video for Instagram Reels &amp; YouTube Shorts.</div>
+        </div>
+        <div class="glass key-card">
+          <div class="key-label">Target Audience</div>
+          <div class="key-value" style="margin-bottom: 10px;">Builders who ship fast.</div>
+          <div class="chips">
+            <span class="chip">Freelancers</span>
+            <span class="chip">College Students</span>
+            <span class="chip">Young Developers</span>
+            <span class="chip">Indie Founders</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───── SECTION: DELIVERABLES ───── -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <span class="section-title">Monthly Deliverables</span>
+        <span class="section-rule"></span>
+      </div>
+      <div class="glass table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th style="width: 28%;">Asset</th>
+              <th style="width: 14%;">Volume</th>
+              <th style="width: 18%;">Channel</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="q">AI UGC Short-form Video</td>
+              <td class="q">12 / month</td>
+              <td class="desc">Instagram Reels · YT Shorts</td>
+              <td class="desc">AI-avatar &amp; talking-head edits showcasing prompts, exports, and "build-with-me" moments — 3 / week cadence.</td>
+            </tr>
+            <tr>
+              <td class="q">Static Organic Posts</td>
+              <td class="q">12 / month</td>
+              <td class="desc">Instagram + LinkedIn</td>
+              <td class="desc">3 statics per week split across IG &amp; LinkedIn — carousels, exports, founder narratives. Keeps the grid alive between video drops.</td>
+            </tr>
+            <tr>
+              <td class="q">Content Calendar &amp; Strategy</td>
+              <td class="q">1 / month</td>
+              <td class="desc">Notion + Sheet</td>
+              <td class="desc">Pillar mapping, hook bank, posting schedule, and review cycles — shipped on the 25th of each prior month.</td>
+            </tr>
+            <tr>
+              <td class="q">Performance Report</td>
+              <td class="q">1 / month</td>
+              <td class="desc">PDF + Loom walkthrough</td>
+              <td class="desc">Reach, saves, follower growth, top-3 winners, and next-month sharpening notes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ───── SECTION: GANTT ───── -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <span class="section-title">8-Week Rollout</span>
+        <span class="section-rule"></span>
+      </div>
+      <div class="glass gantt">
+        <div class="gantt-grid">
+          <div></div>
+          <div class="gantt-header" style="text-align:center;">W1</div>
+          <div class="gantt-header" style="text-align:center;">W2</div>
+          <div class="gantt-header" style="text-align:center;">W3</div>
+          <div class="gantt-header" style="text-align:center;">W4</div>
+          <div class="gantt-header" style="text-align:center;">W5</div>
+          <div class="gantt-header" style="text-align:center;">W6</div>
+          <div class="gantt-header" style="text-align:center;">W7</div>
+          <div class="gantt-header" style="text-align:center;">W8</div>
+
+          <!-- Row 1 -->
+          <div class="gantt-row">
+            <div class="gantt-task">Discovery &amp; brand audit</div>
+            <div class="gantt-cell active"></div>
+            <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+            <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+          </div>
+          <!-- Row 2 -->
+          <div class="gantt-row">
+            <div class="gantt-task">AI avatar &amp; voice setup</div>
+            <div class="gantt-cell soft"></div>
+            <div class="gantt-cell active"></div>
+            <div class="gantt-cell"></div><div class="gantt-cell"></div>
+            <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+          </div>
+          <!-- Row 3 -->
+          <div class="gantt-row">
+            <div class="gantt-task">Content pillars &amp; hook bank</div>
+            <div class="gantt-cell soft"></div>
+            <div class="gantt-cell active"></div>
+            <div class="gantt-cell"></div><div class="gantt-cell"></div>
+            <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+          </div>
+          <!-- Milestone marker -->
+          <div class="gantt-row">
+            <div class="gantt-task" style="font-family:var(--mono); font-size:10px; color:var(--ink); text-transform:uppercase; letter-spacing:0.1em;">◆ Launch</div>
+            <div></div><div></div>
+            <div style="text-align:center;"><div class="gantt-milestone"></div></div>
+            <div></div><div></div><div></div><div></div><div></div>
+          </div>
+          <!-- Row 4 -->
+          <div class="gantt-row">
+            <div class="gantt-task">Video production (3/wk)</div>
+            <div class="gantt-cell"></div><div class="gantt-cell"></div>
+            <div class="gantt-cell active"></div><div class="gantt-cell active"></div>
+            <div class="gantt-cell active"></div><div class="gantt-cell active"></div>
+            <div class="gantt-cell active"></div><div class="gantt-cell active"></div>
+          </div>
+          <!-- Row 5 -->
+          <div class="gantt-row">
+            <div class="gantt-task">Static creatives — IG/LI</div>
+            <div class="gantt-cell"></div><div class="gantt-cell"></div>
+            <div class="gantt-cell soft"></div><div class="gantt-cell soft"></div>
+            <div class="gantt-cell soft"></div><div class="gantt-cell soft"></div>
+            <div class="gantt-cell soft"></div><div class="gantt-cell soft"></div>
+          </div>
+          <!-- Row 6 -->
+          <div class="gantt-row">
+            <div class="gantt-task">Publishing &amp; community</div>
+            <div class="gantt-cell"></div><div class="gantt-cell"></div>
+            <div class="gantt-cell faint"></div><div class="gantt-cell faint"></div>
+            <div class="gantt-cell faint"></div><div class="gantt-cell faint"></div>
+            <div class="gantt-cell faint"></div><div class="gantt-cell faint"></div>
+          </div>
+          <!-- Milestone 2 -->
+          <div class="gantt-row">
+            <div class="gantt-task" style="font-family:var(--mono); font-size:10px; color:var(--ink); text-transform:uppercase; letter-spacing:0.1em;">◆ Review</div>
+            <div></div><div></div><div></div><div></div>
+            <div style="text-align:center;"><div class="gantt-milestone"></div></div>
+            <div></div><div></div>
+            <div style="text-align:center;"><div class="gantt-milestone"></div></div>
+          </div>
+          <!-- Row 7 -->
+          <div class="gantt-row">
+            <div class="gantt-task">Analytics &amp; optimize</div>
+            <div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div><div class="gantt-cell"></div>
+            <div class="gantt-cell soft"></div><div class="gantt-cell soft"></div>
+            <div class="gantt-cell active"></div><div class="gantt-cell active"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ───── SECTION: COMMERCIALS ───── -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <span class="section-title">Commercials</span>
+        <span class="section-rule"></span>
+      </div>
+      <div class="commercials-bifurcated">
+
+        <!-- Package A -->
+        <div class="glass package">
+          <div class="package-tag">Package A · Core</div>
+          <div class="package-title">AI Video Engine</div>
+          <div class="package-sub">Short-form video built for Reels + Shorts</div>
+          <ul class="package-list">
+            <li><span class="li-dot"></span><span><strong>3 videos / week</strong> · 12 / month</span></li>
+            <li><span class="li-dot"></span><span>Instagram Reels + YouTube Shorts</span></li>
+            <li><span class="li-dot"></span><span>AI avatars, scripts, edits, captions</span></li>
+            <li><span class="li-dot"></span><span>Content calendar &amp; monthly report</span></li>
+          </ul>
+          <div class="package-pricing">
+            <div class="price-row">
+              <span class="price-label">Retainer</span>
+              <span class="price-val">$700<span>/mo</span></span>
+            </div>
+            <div class="price-row sub">
+              <span class="price-label">+ Higgsfield platform</span>
+              <span class="price-val sub">$100<span>/mo</span></span>
+            </div>
+            <div class="price-note">Platform billed at actuals — no markup</div>
+          </div>
+          <div class="package-total">
+            <span class="price-label">Package A Total</span>
+            <span class="package-total-val">$800<span>/mo</span></span>
+          </div>
+        </div>
+
+        <!-- Package B -->
+        <div class="glass package">
+          <div class="package-tag alt">Package B · Add-on</div>
+          <div class="package-title">Static Brand Visibility</div>
+          <div class="package-sub">Always-on grid &amp; LinkedIn presence</div>
+          <ul class="package-list">
+            <li><span class="li-dot"></span><span><strong>3 static posts / week</strong> · 12 / month</span></li>
+            <li><span class="li-dot"></span><span>Instagram + LinkedIn (split)</span></li>
+            <li><span class="li-dot"></span><span>Carousels, founder narratives, exports</span></li>
+            <li><span class="li-dot"></span><span>Maintains brand recall between videos</span></li>
+          </ul>
+          <div class="package-pricing">
+            <div class="price-row">
+              <span class="price-label">Retainer</span>
+              <span class="price-val">$400<span>/mo</span></span>
+            </div>
+            <div class="price-row sub">
+              <span class="price-label">No platform fees</span>
+              <span class="price-val sub">—</span>
+            </div>
+            <div class="price-note">Designed to plug into Package A</div>
+          </div>
+          <div class="package-total">
+            <span class="price-label">Package B Total</span>
+            <span class="package-total-val">$400<span>/mo</span></span>
+          </div>
+        </div>
+
+        <!-- Bundle -->
+        <div class="glass bundle">
+          <div class="bundle-tag">Recommended Bundle</div>
+          <div class="bundle-amount">$1,200<span> / mo</span></div>
+          <div class="bundle-sub">A&nbsp;+&nbsp;B · billed in advance</div>
+          <div class="bundle-divider"></div>
+          <div class="bundle-note">2-month commitment.<br/>Platform fees at actuals, capped.</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ───── SECTION: GROWTH IDEAS ───── -->
+    <div class="section">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <span class="section-title">Ideas We're Bringing to the Table</span>
+        <span class="section-rule"></span>
+      </div>
+      <div class="glass bullets">
+        <div class="bullet"><span class="bullet-mark">→</span><div class="bullet-body"><strong>"Prompt-to-Site in 60s"</strong> — a recurring series where the AI avatar types a brief and a real Rimble export drops on screen.</div></div>
+        <div class="bullet"><span class="bullet-mark">→</span><div class="bullet-body"><strong>Dev-Twitter / X bridge</strong> — repurpose Reels into vertical clips for X &amp; Threads where indie-hacker discovery happens.</div></div>
+        <div class="bullet"><span class="bullet-mark">→</span><div class="bullet-body"><strong>Student Ambassador Program</strong> — 10 campus reps seeding Rimble in dev-soc &amp; design clubs for organic word-of-mouth.</div></div>
+        <div class="bullet"><span class="bullet-mark">→</span><div class="bullet-body"><strong>"Built with Rimble" Showcase</strong> — weekly user-site spotlight with creator credit, fueling submissions &amp; community proof.</div></div>
+        <div class="bullet"><span class="bullet-mark">→</span><div class="bullet-body"><strong>Founder-led Twitter/LinkedIn voice</strong> — script-assisted posts that humanize the brand and earn dev trust.</div></div>
+        <div class="bullet"><span class="bullet-mark">→</span><div class="bullet-body"><strong>Hackathon &amp; Devcon sponsorships</strong> — micro-budget plays at student hackathons with "best 3D site" prizes.</div></div>
+        <div class="bullet"><span class="bullet-mark">→</span><div class="bullet-body"><strong>Reddit infiltration</strong> — earned posts in r/webdev, r/SideProject, r/Threejs anchored on real builds, not pitches.</div></div>
+        <div class="bullet"><span class="bullet-mark">→</span><div class="bullet-body"><strong>YouTube long-form companion</strong> — monthly 8-min deep dive once short-form has a base, compounding SEO.</div></div>
+      </div>
+    </div>
+
+    <!-- ───── FOOTER ───── -->
+    <div class="footer">
+      <div class="footer-left">
+        <svg class="logo footer-logo" viewBox="0 0 116 22" xmlns="http://www.w3.org/2000/svg" aria-label="Goldenflitch">
+          <path d="M 9.379 5.151 L 11.686 5.151 L 11.686 15.645 C 11.686 17.336 11.109 18.746 9.956 19.873 C 8.828 21.026 7.444 21.603 5.804 21.603 C 3.729 21.603 1.948 20.796 0.461 19.181 L 0.308 18.951 L 1.96 17.298 L 2.153 17.567 C 2.563 18.156 3.126 18.592 3.844 18.874 C 4.561 19.156 5.215 19.297 5.804 19.297 C 6.829 19.297 7.675 18.951 8.341 18.259 C 9.033 17.567 9.379 16.696 9.379 15.645 L 9.379 15.107 C 8.38 15.876 7.214 16.26 5.881 16.26 C 4.241 16.26 2.845 15.709 1.691 14.607 C 0.564 13.505 0 12.16 0 10.571 C 0 8.982 0.564 7.637 1.691 6.535 C 2.845 5.433 4.241 4.882 5.881 4.882 C 7.214 4.882 8.38 5.266 9.379 6.035 Z M 5.881 7.188 C 4.882 7.188 4.036 7.521 3.344 8.188 C 2.652 8.854 2.306 9.648 2.306 10.571 C 2.306 11.493 2.652 12.288 3.344 12.954 C 4.036 13.62 4.882 13.954 5.881 13.954 C 6.753 13.954 7.508 13.697 8.149 13.185 C 8.79 12.647 9.2 12.006 9.379 11.263 L 9.379 9.879 C 9.2 9.11 8.79 8.469 8.149 7.957 C 7.508 7.444 6.753 7.188 5.881 7.188 Z"/>
+          <path d="M 21.206 8.188 C 20.566 7.521 19.746 7.188 18.746 7.188 C 17.747 7.188 16.914 7.521 16.248 8.188 C 15.607 8.854 15.287 9.648 15.287 10.571 C 15.287 11.493 15.607 12.288 16.248 12.954 C 16.914 13.62 17.747 13.954 18.746 13.954 C 19.746 13.954 20.566 13.62 21.206 12.954 C 21.873 12.288 22.206 11.493 22.206 10.571 C 22.206 9.648 21.873 8.854 21.206 8.188 Z M 22.821 14.607 C 21.719 15.709 20.361 16.26 18.746 16.26 C 17.132 16.26 15.761 15.709 14.633 14.607 C 13.531 13.505 12.98 12.16 12.98 10.571 C 12.98 8.982 13.531 7.637 14.633 6.535 C 15.761 5.433 17.132 4.882 18.746 4.882 C 20.361 4.882 21.719 5.433 22.821 6.535 C 23.948 7.637 24.512 8.982 24.512 10.571 C 24.512 12.16 23.948 13.505 22.821 14.607 Z"/>
+          <path d="M 25.807 15.952 L 25.807 0.192 L 28.113 0.192 L 28.113 15.952 Z"/>
+          <path d="M 38.595 11.762 L 38.595 9.379 C 38.313 8.713 37.877 8.188 37.288 7.803 C 36.698 7.393 36.019 7.188 35.25 7.188 C 34.251 7.188 33.405 7.521 32.713 8.188 C 32.021 8.854 31.676 9.648 31.676 10.571 C 31.676 11.493 32.021 12.288 32.713 12.954 C 33.405 13.62 34.251 13.954 35.25 13.954 C 36.019 13.954 36.698 13.749 37.288 13.339 C 37.903 12.928 38.338 12.403 38.595 11.762 Z M 38.595 0.192 L 40.901 0.192 L 40.901 15.952 L 38.595 15.952 L 38.595 15.222 C 37.57 15.914 36.455 16.26 35.25 16.26 C 33.61 16.26 32.214 15.709 31.061 14.607 C 29.933 13.505 29.369 12.16 29.369 10.571 C 29.369 8.982 29.933 7.637 31.061 6.535 C 32.214 5.433 33.61 4.882 35.25 4.882 C 36.455 4.882 37.57 5.228 38.595 5.92 Z"/>
+          <path d="M 53.112 13.954 L 52.959 14.146 C 51.703 15.555 50.14 16.26 48.269 16.26 C 46.603 16.26 45.168 15.722 43.964 14.645 C 42.785 13.569 42.196 12.211 42.196 10.571 C 42.196 8.982 42.721 7.637 43.772 6.535 C 44.848 5.433 46.206 4.882 47.846 4.882 C 49.486 4.882 50.806 5.407 51.805 6.458 C 52.831 7.483 53.343 8.867 53.343 10.609 L 53.343 11.493 L 44.579 11.493 C 44.784 12.262 45.22 12.864 45.886 13.3 C 46.578 13.736 47.372 13.954 48.269 13.954 C 49.576 13.954 50.575 13.492 51.267 12.57 L 51.46 12.301 Z M 44.733 9.187 L 50.806 9.187 C 50.678 8.649 50.332 8.188 49.768 7.803 C 49.23 7.393 48.589 7.188 47.846 7.188 C 46.36 7.188 45.322 7.854 44.733 9.187 Z"/>
+          <path d="M 54.638 15.952 L 54.638 5.151 L 56.944 5.151 L 56.944 6.266 C 57.943 5.471 59.058 5.074 60.288 5.074 C 61.903 5.074 63.197 5.612 64.171 6.688 C 65.144 7.765 65.631 9.097 65.631 10.686 L 65.631 15.952 L 63.325 15.952 L 63.325 10.763 C 63.325 9.789 63.056 8.982 62.518 8.341 C 62.005 7.701 61.262 7.38 60.288 7.38 C 59.391 7.38 58.635 7.662 58.02 8.226 C 57.431 8.764 57.072 9.456 56.944 10.302 L 56.944 15.952 Z"/>
+          <path d="M 70.962 7.457 L 70.962 15.952 L 68.656 15.952 L 68.656 7.457 L 66.888 7.457 L 66.888 5.151 L 68.656 5.151 L 68.656 3.959 C 68.656 2.883 69.04 1.96 69.809 1.192 C 70.578 0.397 71.513 0 72.615 0 C 73.717 0 74.678 0.41 75.498 1.23 L 75.729 1.461 L 74.037 3.037 L 73.807 2.845 C 73.448 2.486 73.051 2.306 72.615 2.306 C 72.128 2.306 71.731 2.473 71.423 2.806 C 71.116 3.114 70.962 3.498 70.962 3.959 L 70.962 5.151 L 74.191 5.151 L 74.191 7.457 Z"/>
+          <path d="M 76.331 15.952 L 76.331 0.192 L 78.638 0.192 L 78.638 15.952 Z"/>
+          <path d="M 83.046 4.113 C 82.713 4.446 82.328 4.613 81.893 4.613 C 81.457 4.613 81.073 4.446 80.74 4.113 C 80.432 3.78 80.278 3.395 80.278 2.96 C 80.278 2.524 80.432 2.153 80.74 1.845 C 81.073 1.512 81.457 1.345 81.893 1.345 C 82.328 1.345 82.713 1.512 83.046 1.845 C 83.379 2.153 83.546 2.524 83.546 2.96 C 83.546 3.395 83.379 3.78 83.046 4.113 Z M 80.74 15.952 L 80.74 5.92 L 83.046 5.92 L 83.046 15.952 Z"/>
+          <path d="M 90.683 13.646 L 92.336 13.646 L 92.336 15.952 L 90.683 15.952 C 89.581 15.952 88.646 15.594 87.877 14.876 C 87.108 14.158 86.724 13.287 86.724 12.262 L 86.724 7.457 L 84.802 7.457 L 84.802 5.151 L 86.724 5.151 L 86.724 2.076 L 89.03 2.076 L 89.03 5.151 L 92.413 5.151 L 92.413 7.457 L 89.03 7.457 L 89.03 12.147 C 89.03 12.582 89.184 12.941 89.492 13.223 C 89.799 13.505 90.196 13.646 90.683 13.646 Z"/>
+          <path d="M 103.586 14.261 L 103.356 14.492 C 102.228 15.671 100.832 16.26 99.166 16.26 C 97.526 16.26 96.129 15.709 94.976 14.607 C 93.848 13.505 93.285 12.16 93.285 10.571 C 93.285 8.982 93.848 7.637 94.976 6.535 C 96.129 5.433 97.526 4.882 99.166 4.882 C 100.832 4.882 102.228 5.471 103.356 6.65 L 103.586 6.881 L 101.934 8.495 L 101.741 8.303 C 101.049 7.56 100.191 7.188 99.166 7.188 C 98.166 7.188 97.321 7.521 96.629 8.188 C 95.937 8.854 95.591 9.648 95.591 10.571 C 95.591 11.493 95.937 12.288 96.629 12.954 C 97.321 13.62 98.166 13.954 99.166 13.954 C 100.191 13.954 101.049 13.582 101.741 12.839 L 101.934 12.647 Z"/>
+          <path d="M 104.727 15.952 L 104.727 0.192 L 107.034 0.192 L 107.034 6.227 C 108.033 5.433 109.148 5.036 110.378 5.036 C 111.992 5.036 113.286 5.574 114.26 6.65 C 115.234 7.726 115.721 9.059 115.721 10.648 L 115.721 15.952 L 113.415 15.952 L 113.415 10.725 C 113.415 9.751 113.146 8.944 112.607 8.303 C 112.095 7.662 111.352 7.342 110.378 7.342 C 109.481 7.342 108.725 7.624 108.11 8.188 C 107.521 8.726 107.162 9.418 107.034 10.263 L 107.034 15.952 Z"/>
+        </svg>
+        <span class="footer-divider"></span>
+        <a href="mailto:arka@goldenflitch.com">arka@goldenflitch.com</a>
+      </div>
+      <div class="stamp">Prepared for Rimble.app</div>
+    </div>
+
+  </div>
+</body>
+</html>
